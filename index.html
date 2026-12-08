@@ -2,113 +2,210 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Nexora</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body {
-    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    background: #0a0f1c;
-    color: #ffffff;
-    min-height: 100vh;
-    padding: 20px 16px 40px;
-  }
-  .header { text-align: center; margin-bottom: 24px; }
-  .logo {
-    font-size: 30px;
-    font-weight: 800;
-    letter-spacing: 6px;
-    background: linear-gradient(90deg, #3b82f6, #ffffff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .welcome { margin-top: 8px; color: #94a3b8; font-size: 14px; }
-  h2 { font-size: 20px; margin: 20px 0 14px; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .card {
-    background: #111a2e;
-    border: 1px solid #1e2a44;
-    border-radius: 16px;
-    padding: 22px 12px;
-    text-align: center;
-    cursor: pointer;
-    transition: transform 0.15s, border-color 0.15s;
-  }
-  .card:active { transform: scale(0.96); border-color: #3b82f6; }
-  .card .icon { font-size: 32px; margin-bottom: 10px; }
-  .card .name { font-size: 15px; font-weight: 600; }
-  .btn {
-    display: block;
-    width: 100%;
-    margin-top: 24px;
-    padding: 16px;
-    background: #3b82f6;
-    color: #fff;
-    border: none;
-    border-radius: 14px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .btn:active { background: #2563eb; }
+  :root { --bg:#0a0f1c; --card:#111a2e; --line:#1e2a44; --blue:#3b82f6; --muted:#94a3b8; }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:#fff; min-height:100vh; padding:18px 16px 96px; }
+  .logo { text-align:center; font-size:26px; font-weight:800; letter-spacing:6px; background:linear-gradient(90deg,#3b82f6,#fff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .welcome { text-align:center; color:var(--muted); font-size:14px; margin:6px 0 18px; }
+  h2 { font-size:19px; margin:18px 0 12px; }
+  .hidden { display:none; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:12px; }
+  .cat { text-align:center; padding:22px 10px; margin:0; cursor:pointer; transition:transform .15s; }
+  .cat:active { transform:scale(.96); border-color:var(--blue); }
+  .cat .icon { font-size:30px; margin-bottom:8px; }
+  .cat .name { font-weight:600; font-size:15px; }
+  .banner { background:linear-gradient(135deg,#1d4ed8,#3b82f6); border:none; }
+  .banner b { font-size:17px; } .banner p { font-size:13px; opacity:.9; margin-top:4px; }
+  input.search { width:100%; padding:13px 14px; background:var(--card); border:1px solid var(--line); border-radius:12px; color:#fff; font-size:15px; outline:none; margin-bottom:12px; }
+  input.search:focus { border-color:var(--blue); }
+  .chips { display:flex; gap:8px; overflow-x:auto; padding-bottom:12px; }
+  .chip { flex:none; padding:8px 14px; border-radius:20px; background:var(--card); border:1px solid var(--line); color:var(--muted); font-size:13px; font-weight:600; cursor:pointer; }
+  .chip.on { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .title { font-size:16px; font-weight:700; margin-bottom:4px; }
+  .desc { font-size:13px; color:var(--muted); margin-bottom:12px; }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .price { color:var(--blue); font-weight:700; }
+  .btn { background:var(--blue); color:#fff; border:none; border-radius:10px; padding:9px 16px; font-size:14px; font-weight:600; cursor:pointer; }
+  .btn:active { background:#2563eb; }
+  .btn.full { width:100%; padding:14px; font-size:15px; border-radius:12px; }
+  .btn.ghost { background:transparent; border:1px solid var(--line); color:var(--muted); }
+  .badge { font-size:12px; font-weight:700; padding:4px 10px; border-radius:20px; background:#1e3a8a; color:#93c5fd; }
+  .empty { text-align:center; color:var(--muted); padding:40px 10px; font-size:14px; }
+  .big { font-size:34px; font-weight:800; margin:6px 0; }
+  .muted { color:var(--muted); font-size:13px; }
+  .avatar { width:72px; height:72px; border-radius:50%; background:var(--blue); display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:800; margin:0 auto 10px; }
+  .code { background:#0a0f1c; border:1px dashed var(--line); border-radius:10px; padding:10px; font-size:12px; color:var(--muted); word-break:break-all; margin:10px 0; }
+  .tabs { position:fixed; bottom:0; left:0; right:0; display:flex; background:#0d1424; border-top:1px solid var(--line); padding:8px 4px calc(8px + env(safe-area-inset-bottom)); }
+  .tab { flex:1; text-align:center; color:var(--muted); font-size:11px; font-weight:600; cursor:pointer; padding:4px 0; }
+  .tab .i { font-size:20px; display:block; }
+  .tab.on { color:var(--blue); }
+  .note { text-align:center; color:#64748b; font-size:12px; margin-top:14px; }
 </style>
 </head>
 <body>
-  <div class="header">
-    <div class="logo">NEXORA</div>
-    <div class="welcome" id="welcome">Welcome 👋</div>
+  <div class="logo">NEXORA</div>
+  <div class="welcome" id="welcome">Welcome 👋</div>
+
+  <div id="home">
+    <div class="card banner"><b>Find the right service</b><p>Browse trusted freelancers and order in a tap.</p></div>
+    <h2>Discover Services</h2>
+    <div class="grid" id="cats"></div>
   </div>
 
-  <h2>Discover Services</h2>
-
-  <div class="grid">
-    <div class="card" onclick="selectCategory('Design')">
-      <div class="icon">🎨</div>
-      <div class="name">Design</div>
-    </div>
-    <div class="card" onclick="selectCategory('Development')">
-      <div class="icon">💻</div>
-      <div class="name">Development</div>
-    </div>
-    <div class="card" onclick="selectCategory('Writing')">
-      <div class="icon">✍️</div>
-      <div class="name">Writing</div>
-    </div>
-    <div class="card" onclick="selectCategory('Editing')">
-      <div class="icon">🎬</div>
-      <div class="name">Editing</div>
-    </div>
+  <div id="services" class="hidden">
+    <input class="search" id="q" placeholder="Search services..." oninput="renderServices()">
+    <div class="chips" id="chips"></div>
+    <div id="list"></div>
   </div>
 
-  <button class="btn" onclick="openOrders()">My Orders</button>
+  <div id="requests" class="hidden"><h2>My Requests</h2><div id="reqList"></div></div>
+
+  <div id="wallet" class="hidden">
+    <h2>Wallet</h2>
+    <div class="card"><div class="muted">Available balance</div><div class="big">$0.00</div><div class="muted">Payments are not active yet.</div></div>
+    <div class="card"><div class="title">Transactions</div><div class="empty">No transactions yet</div></div>
+  </div>
+
+  <div id="profile" class="hidden">
+    <div class="avatar" id="avatar">N</div>
+    <div style="text-align:center"><div class="title" id="pname">Guest</div><div class="muted" id="puser"></div></div>
+    <h2>Invite Friends</h2>
+    <div class="card">
+      <div class="muted">Share your link and earn when friends join.</div>
+      <div class="code" id="refLink"></div>
+      <button class="btn full" onclick="shareRef()">Share invite link</button>
+    </div>
+    <div class="card row"><span>Referrals</span><span class="price">0</span></div>
+    <button class="btn full ghost" onclick="clearData()">Clear demo data</button>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
 
 <script>
-  const tg = window.Telegram && window.Telegram.WebApp;
+  var BOT_USERNAME = "YOUR_BOT_USERNAME"; // بدّلها باسم بوتك بدون @
+  var tg = window.Telegram && window.Telegram.WebApp;
+  var user = null;
   if (tg) {
-    tg.ready();
-    tg.expand();
-    const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+    tg.ready(); tg.expand();
+    try { tg.setHeaderColor("#0a0f1c"); tg.setBackgroundColor("#0a0f1c"); } catch (e) {}
+    user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+  }
+
+  var CATS = [
+    { n: "Design", i: "🎨" }, { n: "Development", i: "💻" },
+    { n: "Writing", i: "✍️" }, { n: "Editing", i: "🎬" }
+  ];
+  var SERVICES = [
+    { id: 1, c: "Design", t: "Logo Design", d: "A clean modern logo for your brand.", p: 20 },
+    { id: 2, c: "Design", t: "Social Media Posts", d: "Pack of 5 designed posts.", p: 15 },
+    { id: 3, c: "Design", t: "Banner / Cover", d: "Cover image for Telegram or YouTube.", p: 10 },
+    { id: 4, c: "Development", t: "Telegram Bot", d: "Simple custom bot for your needs.", p: 40 },
+    { id: 5, c: "Development", t: "Landing Page", d: "One-page responsive website.", p: 50 },
+    { id: 6, c: "Writing", t: "Product Descriptions", d: "10 short descriptions for your shop.", p: 12 },
+    { id: 7, c: "Writing", t: "Article Writing", d: "500-word article on any topic.", p: 15 },
+    { id: 8, c: "Editing", t: "Short Video Edit", d: "Edit of a video up to 60 seconds.", p: 25 },
+    { id: 9, c: "Editing", t: "Photo Retouch", d: "Cleanup and color correction.", p: 8 }
+  ];
+  var TABS = [
+    { k: "home", i: "🏠", t: "Home" }, { k: "services", i: "🛍️", t: "Services" },
+    { k: "requests", i: "📋", t: "Requests" }, { k: "wallet", i: "💰", t: "Wallet" },
+    { k: "profile", i: "👤", t: "Profile" }
+  ];
+  var current = "home", filter = "All";
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function haptic() { try { tg.HapticFeedback.impactOccurred("light"); } catch (e) {} }
+  function msg(t) { if (tg && tg.showAlert) tg.showAlert(t); else alert(t); }
+
+  function loadReqs() { try { return JSON.parse(localStorage.getItem("nx_reqs") || "[]"); } catch (e) { return []; } }
+  function saveReqs(a) { try { localStorage.setItem("nx_reqs", JSON.stringify(a)); } catch (e) {} }
+
+  function go(k) {
+    current = k; haptic();
+    TABS.forEach(function (t) { document.getElementById(t.k).classList.toggle("hidden", t.k !== k); });
+    renderTabs();
+    if (k === "services") renderServices();
+    if (k === "requests") renderRequests();
+    window.scrollTo(0, 0);
+  }
+
+  function renderTabs() {
+    document.getElementById("tabs").innerHTML = TABS.map(function (t) {
+      return '<div class="tab ' + (t.k === current ? "on" : "") + '" onclick="go(\'' + t.k + '\')"><span class="i">' + t.i + '</span>' + t.t + '</div>';
+    }).join("");
+  }
+
+  function renderCats() {
+    document.getElementById("cats").innerHTML = CATS.map(function (c) {
+      return '<div class="card cat" onclick="openCat(\'' + c.n + '\')"><div class="icon">' + c.i + '</div><div class="name">' + c.n + '</div></div>';
+    }).join("");
+  }
+
+  function openCat(n) { filter = n; go("services"); }
+
+  function renderServices() {
+    var q = document.getElementById("q").value.trim().toLowerCase();
+    var names = ["All"].concat(CATS.map(function (c) { return c.n; }));
+    document.getElementById("chips").innerHTML = names.map(function (n) {
+      return '<div class="chip ' + (n === filter ? "on" : "") + '" onclick="setFilter(\'' + n + '\')">' + n + '</div>';
+    }).join("");
+    var items = SERVICES.filter(function (s) {
+      return (filter === "All" || s.c === filter) && (!q || (s.t + " " + s.d).toLowerCase().indexOf(q) > -1);
+    });
+    document.getElementById("list").innerHTML = items.length ? items.map(function (s) {
+      return '<div class="card"><div class="title">' + esc(s.t) + '</div><div class="desc">' + esc(s.d) + '</div><div class="row"><span class="price">$' + s.p + '</span><button class="btn" onclick="order(' + s.id + ')">Order</button></div></div>';
+    }).join("") + '<div class="note">Demo data. Real services coming soon.</div>' : '<div class="empty">No services found</div>';
+  }
+
+  function setFilter(n) { filter = n; haptic(); renderServices(); }
+
+  function order(id) {
+    var s = SERVICES.filter(function (x) { return x.id === id; })[0];
+    var go2 = function () {
+      var a = loadReqs();
+      a.unshift({ t: s.t, p: s.p, date: new Date().toLocaleDateString(), status: "Pending" });
+      saveReqs(a);
+      try { tg.HapticFeedback.notificationOccurred("success"); } catch (e) {}
+      msg("Request added to your Requests tab (demo).");
+    };
+    if (tg && tg.showConfirm) { tg.showConfirm("Order '" + s.t + "' for $" + s.p + "?", function (ok) { if (ok) go2(); }); }
+    else if (confirm("Order '" + s.t + "'?")) go2();
+  }
+
+  function renderRequests() {
+    var a = loadReqs();
+    document.getElementById("reqList").innerHTML = a.length ? a.map(function (r) {
+      return '<div class="card"><div class="row"><div class="title">' + esc(r.t) + '</div><span class="badge">' + esc(r.status) + '</span></div><div class="row"><span class="muted">' + esc(r.date) + '</span><span class="price">$' + r.p + '</span></div></div>';
+    }).join("") : '<div class="empty">No requests yet.<br>Order a service to see it here.</div>';
+  }
+
+  function refLink() {
+    return "https://t.me/" + BOT_USERNAME + "/nexora?startapp=ref_" + (user ? user.id : "guest");
+  }
+  function shareRef() {
+    var link = refLink();
+    var url = "https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent("Join me on Nexora!");
+    if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, "_blank");
+  }
+  function clearData() { saveReqs([]); msg("Demo data cleared."); }
+
+  function init() {
     if (user) {
+      var full = user.first_name + (user.last_name ? " " + user.last_name : "");
       document.getElementById("welcome").textContent = "Welcome, " + user.first_name + " 👋";
+      document.getElementById("pname").textContent = full;
+      document.getElementById("puser").textContent = user.username ? "@" + user.username : "ID: " + user.id;
+      document.getElementById("avatar").textContent = user.first_name.charAt(0).toUpperCase();
     }
+    document.getElementById("refLink").textContent = refLink();
+    renderCats(); renderTabs();
   }
-
-  function selectCategory(name) {
-    if (tg && tg.showAlert) {
-      tg.showAlert("Category: " + name + " (coming soon)");
-    } else {
-      alert("Category: " + name + " (coming soon)");
-    }
-  }
-
-  function openOrders() {
-    if (tg && tg.showAlert) {
-      tg.showAlert("My Orders (coming soon)");
-    } else {
-      alert("My Orders (coming soon)");
-    }
-  }
+  init();
 </script>
 </body>
 </html>
